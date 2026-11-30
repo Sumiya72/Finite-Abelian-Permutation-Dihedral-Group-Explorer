@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Algebra II - Artifact 1</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;font-family:Arial,sans-serif;
+background:#eef4ff;color:#172554
+}
+header{
+background:linear-gradient(135deg,#1e3a8a,#2563eb);
+color:white;text-align:center;padding:30px 15px
+}
+header h1{margin:0 0 10px}
+header p{margin:6px}
+.container{max-width:950px;margin:auto;padding:15px}
+.card{
+background:white;padding:20px;margin:16px 0;
+border-radius:16px;box-shadow:0 4px 12px #0001
+}
+h2{color:#1d4ed8}
+input,select,button{
+padding:12px;margin:6px 0;border-radius:8px;
+border:1px solid #cbd5e1;font-size:16px
+}
+input{width:100%;max-width:350px}
+button{
+background:#2563eb;color:white;border:none;
+cursor:pointer;font-weight:bold
+}
+button:hover{background:#1d4ed8}
+.result{
+background:#eff6ff;padding:12px;margin-top:12px;
+border-radius:8px;overflow-wrap:anywhere
+}
+footer{text-align:center;padding:20px;color:#64748b}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Algebra II</h1>
+<p>Artifact 1: Finite Abelian, Permutation & Dihedral Group Explorer</p>
+<p>Computational Mathematics Explorer</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>1. Cyclic Group Explorer (Zₙ)</h2>
+<p>Find generators, element order and inverse.</p>
+
+<label>Enter n:</label>
+<input type="number" id="n" min="1" value="6">
+
+<label>Enter element a:</label>
+<input type="number" id="a" value="2">
+
+<button onclick="cyclic()">Explore Cyclic Group</button>
+<div class="result" id="cyclicResult"></div>
+</div>
+
+<div class="card">
+<h2>2. Finite Abelian Group</h2>
+<p>Explore a direct product Zₘ × Zₙ.</p>
+
+<label>Enter m:</label>
+<input type="number" id="m" min="1" value="2">
+
+<label>Enter n:</label>
+<input type="number" id="p" min="1" value="3">
+
+<button onclick="product()">Explore Product Group</button>
+<div class="result" id="productResult"></div>
+</div>
+
+<div class="card">
+<h2>3. Permutation Explorer</h2>
+<p>Enter a permutation such as 2,3,1</p>
+<p>For example: 2,3,1 represents 1→2, 2→3, 3→1.</p>
+
+<input id="perm" value="2,3,1">
+
+<button onclick="permutation()">Check Permutation</button>
+<div class="result" id="permResult"></div>
+</div>
+
+<div class="card">
+<h2>4. Dihedral Group Dₙ</h2>
+<p>Explore rotations and reflections of an n-sided polygon.</p>
+
+<label>Enter n:</label>
+<input type="number" id="dn" min="3" value="4">
+
+<label>Rotation exponent k:</label>
+<input type="number" id="k" value="1">
+
+<button onclick="dihedral()">Explore Dₙ</button>
+<div class="result" id="dihedralResult"></div>
+</div>
+
+<div class="card">
+<h2>About This Artifact</h2>
+<p>This computational artifact explores finite abelian groups,
+cyclic groups, element orders, inverses, generators,
+permutation parity and dihedral groups.</p>
+<p>It connects abstract mathematical concepts with
+computational exploration.</p>
+</div>
+
+</div>
+
+<footer>
+Algebra II | Artifact 1 | Group Theory Explorer
+</footer>
+
+<script>
+function gcd(a,b){
+a=Math.abs(a);b=Math.abs(b);
+while(b){let t=b;b=a%b;a=t}
+return a
+}
+
+function cyclic(){
+let n=Number(document.getElementById('n').value);
+let a=Number(document.getElementById('a').value);
+let out=document.getElementById('cyclicResult');
+
+if(!n||n<1){
+out.innerHTML="Enter a valid positive n.";
+return
+}
+
+a=((a%n)+n)%n;
+
+let gens=[];
+for(let x=0;x<n;x++)
+if(gcd(x,n)===1)gens.push(x);
+
+let order=n/gcd(a,n);
+let inv=null;
+for(let x=0;x<n;x++)
+if((a*x)%n===1%n){inv=x;break}
+
+let elements=[];
+for(let x=0;x<n;x++)elements.push(x);
+
+out.innerHTML=
+"<b>Group:</b> Z"+n+
+"<br><b>Elements:</b> {"+elements.join(", ")+"}"+
+"<br><b>Generators:</b> {"+gens.join(", ")+"}"+
+"<br><b>φ("+n+"):</b> "+gens.length+
+"<br><b>Order of "+a+":</b> "+order+
+"<br><b>Inverse of "+a+":</b> "+
+(inv===null?"No multiplicative inverse":inv);
+}
+
+function product(){
+let m=Number(document.getElementById('m').value);
+let n=Number(document.getElementById('p').value);
+let out=document.getElementById('productResult');
+
+if(!m||!n||m<1||n<1||m*n>500){
+out.innerHTML="Enter positive numbers (product should not exceed 500).";
+return
+}
+
+let elements=[];
+for(let i=0;i<m;i++)
+for(let j=0;j<n;j++)
+elements.push("("+i+","+j+")");
+
+out.innerHTML=
+"<b>Group:</b> Z"+m+" × Z"+n+
+"<br><b>Order of group:</b> "+(m*n)+
+"<br><b>Elements:</b> {"+elements.join(", ")+"}"+
+"<br><b>Identity:</b> (0,0)"+
+"<br><b>Operation:</b> Component-wise addition modulo "+m+" and "+n;
+}
+
+function permutation(){
+let out=document.getElementById('permResult');
+let p=document.getElementById('perm').value
+.split(",").map(x=>Number(x.trim()));
+
+let n=p.length;
+let sorted=[...p].sort((a,b)=>a-b);
+
+if(!n||sorted.some((x,i)=>x!==i+1)){
+out.innerHTML="Invalid permutation. Use numbers 1 to n exactly once.";
+return
+}
+
+let inversions=0;
+for(let i=0;i<n;i++)
+for(let j=i+1;j<n;j++)
+if(p[i]>p[j])inversions++;
+
+let type=inversions%2===0?"Even":"Odd";
+
+let visited=Array(n).fill(false);
+let cycles=[];
+
+for(let i=0;i<n;i++){
+if(!visited[i]){
+let c=[],j=i;
+while(!visited[j]){
+visited[j]=true;
+c.push(j+1);
+j=p[j]-1;
+}
+if(c.length>1)cycles.push("("+c.join(" ") +")");
+}
+}
+
+out.innerHTML=
+"<b>Permutation:</b> ("+p.join(" ")+")"+
+"<br><b>Inversions:</b> "+inversions+
+"<br><b>Parity:</b> "+type+
+"<br><b>Cycle decomposition:</b> "+
+(cycles.length?cycles.join(" ") : "Identity")+
+"<br><b>Sign:</b> "+(inversions%2===0?"+1":"-1");
+}
+
+function dihedral(){
+let n=Number(document.getElementById('dn').value);
+let k=Number(document.getElementById('k').value);
+let out=document.getElementById('dihedralResult');
+
+if(!n||n<3||n>100){
+out.innerHTML="Enter n between 3 and 100.";
+return
+}
+
+k=((k%n)+n)%n;
+
+let rotationOrder=n/gcd(n,k);
+
+let rotations=[];
+for(let i=0;i<n;i++)
+rotations.push("r"+i);
+
+let reflections=[];
+for(let i=0;i<n;i++)
+reflections.push("r"+i+"s");
+
+out.innerHTML=
+"<b>Group:</b> D"+n+
+"<br><b>Order:</b> "+(2*n)+
+"<br><b>Rotations:</b> "+rotations.join(", ")+
+"<br><b>Reflections:</b> "+reflections.join(", ")+
+"<br><b>Order of r"+k+":</b> "+rotationOrder+
+"<br><b>Order of each reflection:</b> 2"+
+"<br><b>Centre:</b> "+
+(n%2===0?"{e, r"+(n/2)+"}":"{e}");
+}
+</script>
+
+</body>
+  </html>
+  
