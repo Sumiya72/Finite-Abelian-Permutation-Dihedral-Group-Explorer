@@ -3,40 +3,23 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Algebra II - Artifact 1</title>
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Algebra II | Artifact 1</title>
 <style>
 *{box-sizing:border-box}
-body{
-margin:0;font-family:Arial,sans-serif;
-background:#eef4ff;color:#172554
-}
-header{
-background:linear-gradient(135deg,#1e3a8a,#2563eb);
-color:white;text-align:center;padding:30px 15px
-}
+body{margin:0;font-family:Arial;background:#eef4ff;color:#172554}
+header{background:linear-gradient(135deg,#172554,#2563eb);color:white;text-align:center;padding:30px 15px}
 header h1{margin:0 0 10px}
-header p{margin:6px}
-.container{max-width:950px;margin:auto;padding:15px}
-.card{
-background:white;padding:20px;margin:16px 0;
-border-radius:16px;box-shadow:0 4px 12px #0001
-}
+header p{line-height:1.5}
+.container{max-width:950px;margin:auto;padding:14px}
+.card{background:white;padding:20px;margin:18px 0;border-radius:15px;box-shadow:0 4px 12px #0001}
 h2{color:#1d4ed8}
-input,select,button{
-padding:12px;margin:6px 0;border-radius:8px;
-border:1px solid #cbd5e1;font-size:16px
-}
+input,button{padding:12px;margin:6px 0;border-radius:8px;border:1px solid #cbd5e1;font-size:16px}
 input{width:100%;max-width:350px}
-button{
-background:#2563eb;color:white;border:none;
-cursor:pointer;font-weight:bold
-}
-button:hover{background:#1d4ed8}
-.result{
-background:#eff6ff;padding:12px;margin-top:12px;
-border-radius:8px;overflow-wrap:anywhere
-}
+button{background:#2563eb;color:white;border:0;font-weight:bold;cursor:pointer}
+.result{background:#eff6ff;padding:14px;margin-top:12px;border-radius:8px;overflow-wrap:anywhere;line-height:1.8}
+.small{color:#475569;line-height:1.7}
+.tag{background:#dbeafe;padding:5px 9px;border-radius:20px;color:#1d4ed8}
 footer{text-align:center;padding:20px;color:#64748b}
 </style>
 </head>
@@ -45,78 +28,113 @@ footer{text-align:center;padding:20px;color:#64748b}
 <header>
 <h1>Algebra II</h1>
 <p>Artifact 1: Finite Abelian, Permutation & Dihedral Group Explorer</p>
-<p>Computational Mathematics Explorer</p>
+<p>Interactive Mathematical & Real-Life Problem Solver</p>
 </header>
 
 <div class="container">
 
 <div class="card">
 <h2>1. Cyclic Group Explorer (Zₙ)</h2>
-<p>Find generators, element order and inverse.</p>
-
-<label>Enter n:</label>
-<input type="number" id="n" min="1" value="6">
-
-<label>Enter element a:</label>
-<input type="number" id="a" value="2">
-
-<button onclick="cyclic()">Explore Cyclic Group</button>
-<div class="result" id="cyclicResult"></div>
+<p>Explore elements, generators, element order and additive inverse.</p>
+<input id="n" type="number" min="1" value="6" placeholder="Enter n">
+<input id="a" type="number" value="2" placeholder="Enter element a">
+<button onclick="cyclic()">Explore Zₙ</button>
+<div class="result" id="cyclicResult">Enter values to explore.</div>
 </div>
 
 <div class="card">
 <h2>2. Finite Abelian Group</h2>
-<p>Explore a direct product Zₘ × Zₙ.</p>
-
-<label>Enter m:</label>
-<input type="number" id="m" min="1" value="2">
-
-<label>Enter n:</label>
-<input type="number" id="p" min="1" value="3">
-
+<p>Explore direct product Zₘ × Zₙ.</p>
+<input id="m" type="number" min="1" value="2" placeholder="Enter m">
+<input id="p" type="number" min="1" value="3" placeholder="Enter n">
 <button onclick="product()">Explore Product Group</button>
 <div class="result" id="productResult"></div>
 </div>
 
 <div class="card">
 <h2>3. Permutation Explorer</h2>
-<p>Enter a permutation such as 2,3,1</p>
-<p>For example: 2,3,1 represents 1→2, 2→3, 3→1.</p>
-
-<input id="perm" value="2,3,1">
-
-<button onclick="permutation()">Check Permutation</button>
+<p>Enter a permutation such as 2,1,3,4.</p>
+<p class="small">This represents students changing their seats. The tool checks permutation parity.</p>
+<input id="perm" value="2,1,3,4">
+<button onclick="permutation()">Analyze Permutation</button>
 <div class="result" id="permResult"></div>
 </div>
 
 <div class="card">
 <h2>4. Dihedral Group Dₙ</h2>
-<p>Explore rotations and reflections of an n-sided polygon.</p>
-
-<label>Enter n:</label>
-<input type="number" id="dn" min="3" value="4">
-
-<label>Rotation exponent k:</label>
-<input type="number" id="k" value="1">
-
+<p>Explore rotations, reflections and rotation order.</p>
+<input id="dn" type="number" min="3" value="4" placeholder="Polygon sides n">
+<input id="k" type="number" value="1" placeholder="Rotation k">
 <button onclick="dihedral()">Explore Dₙ</button>
 <div class="result" id="dihedralResult"></div>
 </div>
 
+<hr>
+
+<header style="border-radius:12px">
+<h1>Real-Life Applications</h1>
+<p>Group Theory in practical situations</p>
+</header>
+
+<div class="card">
+<h2>5. Real-Life Problem: Clock & Time</h2>
+<p class="small">
+A clock uses a cyclic group Z₁₂. Add hours to a starting time
+and calculate the new hour using modulo 12.
+</p>
+<input id="clock" type="number" min="1" max="12" value="8" placeholder="Starting hour (1-12)">
+<input id="hours" type="number" value="5" placeholder="Hours to add">
+<button onclick="clockSolve()">Solve Clock Problem</button>
+<div class="result" id="clockResult"></div>
+</div>
+
+<div class="card">
+<h2>6. Real-Life Problem: Student Seat Arrangement</h2>
+<p class="small">
+Students change seats. Enter their new order to check whether
+the rearrangement is even or odd.
+</p>
+<p>Example: 2,1,3,4 means students 1 and 2 swap seats.</p>
+<input id="seat" value="2,1,3,4" placeholder="Enter seat permutation">
+<button onclick="seatSolve()">Solve Seat Problem</button>
+<div class="result" id="seatResult"></div>
+</div>
+
+<div class="card">
+<h2>7. Real-Life Problem: Square Symmetry</h2>
+<p class="small">
+A square is rotated or reflected. The dihedral group D₄
+represents all symmetries of a square.
+</p>
+<button onclick="squareSolve()">Explore Square D₄</button>
+<div class="result" id="squareResult"></div>
+</div>
+
+<div class="card">
+<h2>8. Real-Life Problem: Repeated Rotation</h2>
+<p class="small">
+A wheel or rotating object moves by k steps on a cycle of n positions.
+Find how many moves are required to return to the starting position.
+</p>
+<input id="wheelN" type="number" min="1" value="8" placeholder="Number of positions n">
+<input id="wheelK" type="number" value="2" placeholder="Step size k">
+<button onclick="wheelSolve()">Solve Rotation Problem</button>
+<div class="result" id="wheelResult"></div>
+</div>
+
 <div class="card">
 <h2>About This Artifact</h2>
-<p>This computational artifact explores finite abelian groups,
-cyclic groups, element orders, inverses, generators,
-permutation parity and dihedral groups.</p>
-<p>It connects abstract mathematical concepts with
-computational exploration.</p>
+<p>
+This website explores finite abelian groups, cyclic groups,
+permutations, element orders, inverses, generators, parity
+and dihedral groups through interactive mathematical computations
+and real-life applications.
+</p>
 </div>
 
 </div>
 
-<footer>
-Algebra II | Artifact 1 | Group Theory Explorer
-</footer>
+<footer>Algebra II | Artifact 1 | Group Theory Explorer</footer>
 
 <script>
 function gcd(a,b){
@@ -129,137 +147,126 @@ function cyclic(){
 let n=Number(document.getElementById('n').value);
 let a=Number(document.getElementById('a').value);
 let out=document.getElementById('cyclicResult');
-
-if(!n||n<1){
-out.innerHTML="Enter a valid positive n.";
-return
+if(!n||n<1||n>500){
+out.innerHTML="Enter n between 1 and 500.";return
 }
-
 a=((a%n)+n)%n;
-
 let gens=[];
-for(let x=0;x<n;x++)
-if(gcd(x,n)===1)gens.push(x);
-
+for(let x=0;x<n;x++)if(gcd(x,n)===1)gens.push(x);
 let order=n/gcd(a,n);
-let inv=null;
-for(let x=0;x<n;x++)
-if((a*x)%n===1%n){inv=x;break}
-
-let elements=[];
-for(let x=0;x<n;x++)elements.push(x);
-
-out.innerHTML=
-"<b>Group:</b> Z"+n+
-"<br><b>Elements:</b> {"+elements.join(", ")+"}"+
+let inverse=(n-a)%n;
+out.innerHTML="<b>Group:</b> Z"+n+
+"<br><b>Elements:</b> {"+Array.from({length:n},(_,i)=>i).join(", ")+"}"+
 "<br><b>Generators:</b> {"+gens.join(", ")+"}"+
-"<br><b>φ("+n+"):</b> "+gens.length+
-"<br><b>Order of "+a+":</b> "+order+
-"<br><b>Inverse of "+a+":</b> "+
-(inv===null?"No multiplicative inverse":inv);
+"<br><b>Generator count φ(n):</b> "+gens.length+
+"<br><b>Order of element "+a+":</b> "+order+
+"<br><b>Additive inverse of "+a+":</b> "+inverse;
 }
 
 function product(){
 let m=Number(document.getElementById('m').value);
 let n=Number(document.getElementById('p').value);
 let out=document.getElementById('productResult');
-
-if(!m||!n||m<1||n<1||m*n>500){
-out.innerHTML="Enter positive numbers (product should not exceed 500).";
-return
+if(!m||!n||m<1||n<1||m*n>200){
+out.innerHTML="Enter positive values with product at most 200.";return
+}
+let els=[];
+for(let i=0;i<m;i++)for(let j=0;j<n;j++)els.push("("+i+","+j+")");
+out.innerHTML="<b>Group:</b> Z"+m+" × Z"+n+
+"<br><b>Group order:</b> "+m*n+
+"<br><b>Identity:</b> (0,0)"+
+"<br><b>Elements:</b> {"+els.join(", ")+
+"}<br><b>Operation:</b> Component-wise addition modulo m and n.";
 }
 
-let elements=[];
-for(let i=0;i<m;i++)
-for(let j=0;j<n;j++)
-elements.push("("+i+","+j+")");
-
-out.innerHTML=
-"<b>Group:</b> Z"+m+" × Z"+n+
-"<br><b>Order of group:</b> "+(m*n)+
-"<br><b>Elements:</b> {"+elements.join(", ")+"}"+
-"<br><b>Identity:</b> (0,0)"+
-"<br><b>Operation:</b> Component-wise addition modulo "+m+" and "+n;
+function parityCheck(str){
+let p=str.split(",").map(x=>Number(x.trim()));
+let n=p.length;
+let sorted=[...p].sort((a,b)=>a-b);
+if(!n||sorted.some((x,i)=>x!==i+1))return null;
+let inv=0;
+for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(p[i]>p[j])inv++;
+return {p,inv,type:inv%2===0?"Even":"Odd"};
 }
 
 function permutation(){
 let out=document.getElementById('permResult');
-let p=document.getElementById('perm').value
-.split(",").map(x=>Number(x.trim()));
-
-let n=p.length;
-let sorted=[...p].sort((a,b)=>a-b);
-
-if(!n||sorted.some((x,i)=>x!==i+1)){
-out.innerHTML="Invalid permutation. Use numbers 1 to n exactly once.";
-return
-}
-
-let inversions=0;
-for(let i=0;i<n;i++)
-for(let j=i+1;j<n;j++)
-if(p[i]>p[j])inversions++;
-
-let type=inversions%2===0?"Even":"Odd";
-
-let visited=Array(n).fill(false);
-let cycles=[];
-
-for(let i=0;i<n;i++){
-if(!visited[i]){
-let c=[],j=i;
-while(!visited[j]){
-visited[j]=true;
-c.push(j+1);
-j=p[j]-1;
-}
-if(c.length>1)cycles.push("("+c.join(" ") +")");
-}
-}
-
-out.innerHTML=
-"<b>Permutation:</b> ("+p.join(" ")+")"+
-"<br><b>Inversions:</b> "+inversions+
-"<br><b>Parity:</b> "+type+
-"<br><b>Cycle decomposition:</b> "+
-(cycles.length?cycles.join(" ") : "Identity")+
-"<br><b>Sign:</b> "+(inversions%2===0?"+1":"-1");
+let r=parityCheck(document.getElementById('perm').value);
+if(!r){out.innerHTML="Invalid permutation. Use each number 1 to n exactly once.";return}
+out.innerHTML="<b>Permutation:</b> "+r.p.join(", ")+
+"<br><b>Inversions:</b> "+r.inv+
+"<br><b>Parity:</b> "+r.type+
+"<br><b>Sign:</b> "+(r.inv%2===0?"+1":"-1");
 }
 
 function dihedral(){
 let n=Number(document.getElementById('dn').value);
 let k=Number(document.getElementById('k').value);
 let out=document.getElementById('dihedralResult');
-
-if(!n||n<3||n>100){
-out.innerHTML="Enter n between 3 and 100.";
-return
+if(!n||n<3||n>100){out.innerHTML="Enter n between 3 and 100.";return}
+k=((k%n)+n)%n;
+out.innerHTML="<b>Group:</b> D"+n+
+"<br><b>Order:</b> "+2*n+
+"<br><b>Rotations:</b> "+Array.from({length:n},(_,i)=>"r"+i).join(", ")+
+"<br><b>Reflections:</b> "+Array.from({length:n},(_,i)=>"r"+i+"s").join(", ")+
+"<br><b>Order of r"+k+":</b> "+n/gcd(n,k)+
+"<br><b>Order of each reflection:</b> 2"+
+"<br><b>Centre:</b> "+(n%2===0?"{e, r"+(n/2)+"}":"{e}");
 }
 
+function clockSolve(){
+let h=Number(document.getElementById('clock').value);
+let add=Number(document.getElementById('hours').value);
+let out=document.getElementById('clockResult');
+if(!Number.isInteger(h)||h<1||h>12||!Number.isFinite(add)){
+out.innerHTML="Enter starting hour from 1 to 12 and valid hours.";return
+}
+let answer=((h+add-1)%12+12)%12+1;
+out.innerHTML="<b>Starting time:</b> "+h+
+"<br><b>Hours added:</b> "+add+
+"<br><b>Mathematical operation:</b> ("+h+" + "+add+") modulo 12"+
+"<br><b>Answer:</b> "+answer+" o'clock"+
+"<br><br><b>Concept:</b> Cyclic group Z₁₂. Clock hours repeat after 12.";
+}
+
+function seatSolve(){
+let out=document.getElementById('seatResult');
+let r=parityCheck(document.getElementById('seat').value);
+if(!r){out.innerHTML="Invalid permutation. Use 1,2,3,... exactly once.";return}
+out.innerHTML="<b>New seat order:</b> "+r.p.join(", ")+
+"<br><b>Number of inversions:</b> "+r.inv+
+"<br><b>Permutation:</b> "+r.type+
+"<br><b>Explanation:</b> "+
+(r.type==="Even"?"This rearrangement uses an even number of swaps.":"This rearrangement uses an odd number of swaps.")+
+"<br><br><b>Concept:</b> Permutations and parity.";
+}
+
+function squareSolve(){
+document.getElementById('squareResult').innerHTML=
+"<b>Square:</b> D₄"+
+"<br><b>Total symmetries:</b> 8"+
+"<br><b>Rotations:</b> 0°, 90°, 180°, 270°"+
+"<br><b>Reflections:</b> 4 axes"+
+"<br><b>Group order:</b> 8"+
+"<br><br><b>Real-life use:</b> Square patterns, tiles, geometric designs and symmetry analysis.";
+}
+
+function wheelSolve(){
+let n=Number(document.getElementById('wheelN').value);
+let k=Number(document.getElementById('wheelK').value);
+let out=document.getElementById('wheelResult');
+if(!n||n<1||n>500||!Number.isInteger(k)){
+out.innerHTML="Enter n from 1 to 500 and an integer k.";return
+}
 k=((k%n)+n)%n;
-
-let rotationOrder=n/gcd(n,k);
-
-let rotations=[];
-for(let i=0;i<n;i++)
-rotations.push("r"+i);
-
-let reflections=[];
-for(let i=0;i<n;i++)
-reflections.push("r"+i+"s");
-
-out.innerHTML=
-"<b>Group:</b> D"+n+
-"<br><b>Order:</b> "+(2*n)+
-"<br><b>Rotations:</b> "+rotations.join(", ")+
-"<br><b>Reflections:</b> "+reflections.join(", ")+
-"<br><b>Order of r"+k+":</b> "+rotationOrder+
-"<br><b>Order of each reflection:</b> 2"+
-"<br><b>Centre:</b> "+
-(n%2===0?"{e, r"+(n/2)+"}":"{e}");
+let order=n/gcd(n,k);
+out.innerHTML="<b>Number of positions:</b> "+n+
+"<br><b>Step size:</b> "+k+
+"<br><b>Return to starting position after:</b> "+order+" moves"+
+"<br><b>Mathematical formula:</b> n / gcd(n,k) = "+order+
+"<br><b>Concept:</b> Order of an element in a cyclic group.";
 }
 </script>
 
 </body>
-  </html>
-  
+</html>
